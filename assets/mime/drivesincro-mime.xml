@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-drivesincro-gdoc">
+    <comment>Google Docs Shortcut</comment>
+    <comment xml:lang="es">Documento de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gdoc"/>
+    <generic-icon name="x-office-document"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gsheet">
+    <comment>Google Sheets Shortcut</comment>
+    <comment xml:lang="es">Hoja de cálculo de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gsheet"/>
+    <generic-icon name="x-office-spreadsheet"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gslides">
+    <comment>Google Slides Shortcut</comment>
+    <comment xml:lang="es">Presentación de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gslides"/>
+    <generic-icon name="x-office-presentation"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gdraw">
+    <comment>Google Drawings Shortcut</comment>
+    <comment xml:lang="es">Dibujo de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gdraw"/>
+    <generic-icon name="x-office-drawing"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gform">
+    <comment>Google Forms Shortcut</comment>
+    <comment xml:lang="es">Formulario de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gform"/>
+    <generic-icon name="x-office-document"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gsite">
+    <comment>Google Sites Shortcut</comment>
+    <comment xml:lang="es">Sitio de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gsite"/>
+    <generic-icon name="text-html"/>
+  </mime-type>
+  <mime-type type="application/x-drivesincro-gmap">
+    <comment>Google My Maps Shortcut</comment>
+    <comment xml:lang="es">Mapa de Google Drive</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.gmap"/>
+    <generic-icon name="text-html"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,41 @@
+name: Test & Build .deb
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi gir1.2-gtk-3.0 gir1.2-notify-0.7 \
+            gir1.2-ayatanaappindicator3-0.1 python3-requests \
+            python3-watchdog python3-pytest xdg-utils \
+            shared-mime-info desktop-file-utils xvfb lintian
+
+      - name: Run test suite
+        run: |
+          PYTHONPATH=. xvfb-run -a /usr/bin/python3 -m pytest -v tests/
+
+      - name: Build and validate .deb package
+        run: |
+          chmod +x packaging/build-deb.sh
+          ./packaging/build-deb.sh
+          desktop-file-validate assets/desktop/drivesincro.desktop assets/desktop/drivesincro-open.desktop
+          lintian dist/*.deb || true
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: drivesincro-deb
+          path: dist/*.deb

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DriveSincro
+GenericName=Sincronización con Google Drive
+Comment=Sincroniza tu Google Drive en tiempo real con tu disco local en Linux Mint
+Exec=drivesincro
+Icon=drivesincro
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=google;drive;sync;nube;sincronizar;
+StartupNotify=true
+StartupWMClass=drivesincro

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Abrir documento de Google Drive
+Comment=Abre accesos directos .gdoc, .gsheet y .gslides en el navegador
+Exec=drivesincro-open %f
+Icon=drivesincro
+Terminal=false
+NoDisplay=true
+MimeType=application/x-drivesincro-gdoc;application/x-drivesincro-gsheet;application/x-drivesincro-gslides;application/x-drivesincro-gdraw;application/x-drivesincro-gform;application/x-drivesincro-gsite;application/x-drivesincro-gmap;
