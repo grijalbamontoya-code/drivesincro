@@ -6,6 +6,10 @@ on:
     tags: ["v*"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test-and-build:
@@ -39,3 +43,43 @@ jobs:
         with:
           name: drivesincro-deb
           path: dist/*.deb
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          DEB_FILE="$(ls dist/*.deb | head -n 1)"
+          SHA256="$(sha256sum "${DEB_FILE}" | awk '{print $1}')"
+          NOTES_FILE="$(mktemp)"
+          cat > "${NOTES_FILE}" <<EOF
+          ## DriveSincro ${TAG}
+
+          > **Compatibilidad actual:** Disponible por el momento **únicamente para distribuciones basadas en Debian y Ubuntu** (Linux Mint 21/22, Ubuntu 22.04/24.04+, Debian 12+, Pop!_OS, Zorin OS, elementary OS, etc.) mediante paquete \`.deb\`.
+
+          ### Características incluidas
+          - Sincronización bidireccional en tiempo real entre carpeta local y Google Drive (\`inotify\` + Google Drive Changes API).
+          - Asistente GTK3 de 4 pasos para configurar OAuth 2.0 e iniciar sesión con tu cuenta de Google.
+          - Soporte nativo para accesos directos \`.gdoc\`, \`.gsheet\`, \`.gslides\`, \`.gdraw\` y \`.gform\` (o exportación opcional a \`.docx\`/\`.xlsx\`/\`.pptx\`).
+          - Icono en la bandeja del sistema (Cinnamon / MATE / Xfce), acceso directo en Nemo y panel de control con estado, cuota y registros.
+          - Resolución segura de conflictos (conserva copia local) y eliminación reversible mediante Papelera.
+
+          ### Instalación rápida
+          \`\`\`bash
+          sudo apt update
+          sudo apt install ./$(basename "${DEB_FILE}")
+          \`\`\`
+
+          ### Verificación SHA-256
+          \`${SHA256}  $(basename "${DEB_FILE}")\`
+          EOF
+          sed -i 's/^          //' "${NOTES_FILE}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "DriveSincro ${TAG} (Debian / Ubuntu .deb)" --notes-file "${NOTES_FILE}"
+            gh release upload "${TAG}" "${DEB_FILE}" --clobber
+          else
+            gh release create "${TAG}" "${DEB_FILE}" \
+              --title "DriveSincro ${TAG} (Debian / Ubuntu .deb)" \
+              --notes-file "${NOTES_FILE}"
+          fi
